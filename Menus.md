@@ -110,7 +110,6 @@ A page per step. Steps that do not apply are skipped.
 | **Shift** / **F** | Up / down |
 | **E** | Pick |
 | **Tab** | Back one page |
-| **A** / **D** | Five rows up / down |
 
 Change them in SwiftlyS2's `configs/menus/menus.jsonc` (template: `menus.example.jsonc`), not in any Admins file:
 
