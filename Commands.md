@@ -8,7 +8,7 @@ Chat: `!ban` (or `/ban`). Console: `sw_ban`. Command names are fixed; who may us
 
 | Target | Example |
 |--------|---------|
-| Name, or part of one | `!slay pauli` |
+| Name, or part of one | `!slay kestrel` |
 | `status` userid, with or without `#` | `!slay #3` |
 | SteamID64, `STEAM_X:Y:Z` or `[U:1:N]` | `!ban 76561198000000000 7d Cheating` |
 | An address, where the command takes `ip` | `!ban 203.0.113.7 1d Ban evasion` |

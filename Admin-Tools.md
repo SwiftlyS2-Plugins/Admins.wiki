@@ -48,7 +48,7 @@ Team chat starting with `@` goes to every player with `admins.chat` instead of t
 Players with `admins.notify` get a chat line when someone with punishments on record joins:
 
 ```
-pauli connected - Bans: 1, Gags: 0, Mutes: 2
+kestrel connected - Bans: 1, Gags: 0, Mutes: 2
 ```
 
 It counts every ban, gag and mute of their SteamID or address, on every server, ended and lifted ones included. Needs the database.
