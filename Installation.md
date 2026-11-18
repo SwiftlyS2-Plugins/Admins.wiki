@@ -6,7 +6,7 @@ Admins replaces the five 1.x plugins; upgrading from them has its own steps — 
 
 ## Requirements
 
-- SwiftlyS2
+- SwiftlyS2 1.5.3 or newer
 - A database connection named `admins` in SwiftlyS2's `configs/database.jsonc` — MySQL, MariaDB, PostgreSQL or SQLite. Without one, Admins uses the default connection. To run without a database, set `UseDatabase` to `false`
 
 ---

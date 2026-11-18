@@ -12,7 +12,7 @@ Chat: `!ban` (or `/ban`). Console: `sw_ban`. Command names are fixed; who may us
 | `status` userid, with or without `#` | `!slay #3` |
 | SteamID64, `STEAM_X:Y:Z` or `[U:1:N]` | `!ban 76561198000000000 7d Cheating` |
 | An address, where the command takes `ip` | `!ban 203.0.113.7 1d Ban evasion` |
-| `@me`, `@aim`, `@all`, `@t`, `@ct`, `@spec`, `@alive`, `@dead` | `!freeze @t` |
+| `@me`, `@aim`, `@all`, `@t`, `@ct`, `@spec`, `@alive`, `@dead`, `@human`, `@bots` | `!freeze @t` |
 
 - `@spec` includes players on no team; `@dead` only those on a team.
 - A full name or a userid wins over part of a name. When more than one player matches, nobody is targeted.
