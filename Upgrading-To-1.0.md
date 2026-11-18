@@ -1,6 +1,6 @@
-# Upgrading to 2.0
+# Upgrading to 1.0
 
-Admins 2.0 is one plugin in place of the five 1.x ones — `Admins.Core`, `Admins.Bans`, `Admins.Comms`, `Admins.Menu` and `Admins.SuperCommands` — and runs on their database as it is. It is a drop-in replacement once you delete the old plugins and check the few changes below.
+Admins 1.0 is one plugin in place of the five beta ones — `Admins.Core`, `Admins.Bans`, `Admins.Comms`, `Admins.Menu` and `Admins.SuperCommands` — and runs on their database as it is. It is a drop-in replacement once you delete the old plugins and check the few changes below.
 
 ---
 
@@ -15,7 +15,7 @@ Admins 2.0 is one plugin in place of the five 1.x ones — `Admins.Core`, `Admin
 | Commands and permissions | Every name, but 12 commands | Grant the global lift permissions; replace the removed commands — [Commands](#commands) |
 | Immunity | Modes `0`–`2` | Mode `3` changed — [Immunity](#immunity) |
 | Translations | — | Redo customised ones — [Translations](#translations) |
-| Plugins that use the 1.x API | — | An update from their author — [Plugins using the Admins API](#plugins-using-the-admins-api) |
+| Plugins that use the beta API | — | An update from their author — [Plugins using the Admins API](#plugins-using-the-admins-api) |
 
 ---
 
@@ -32,19 +32,19 @@ Admins 2.0 is one plugin in place of the five 1.x ones — `Admins.Core`, `Admin
 | Console line | Means |
 |--------------|-------|
 | `Imported server GUID <guid> from …/Admins.Core/server_id.txt.` | The server kept its admins and punishments |
-| `Imported settings from the Admins.Core, Admins.Bans and Admins.Comms configs into …/config.jsonc.` | The 1.x settings were carried over |
-| `Generated a new server GUID: <guid>.` | `data/Admins.Core/server_id.txt` was missing. Run `sw_serverid`, then `sw_serverid use <number>` for this server's 1.x record |
+| `Imported settings from the Admins.Core, Admins.Bans and Admins.Comms configs into …/config.jsonc.` | The beta plugins' settings were carried over |
+| `Generated a new server GUID: <guid>.` | `data/Admins.Core/server_id.txt` was missing. Run `sw_serverid`, then `sw_serverid use <number>` for the record this server had under the beta plugins |
 
-Servers sharing a database can be upgraded one at a time; 1.x and 2.0 servers run side by side on it.
+Servers sharing a database can be upgraded one at a time; beta and 1.0 servers run side by side on it.
 
 ---
 
 ## Configuration
 
-`addons/swiftlys2/configs/plugins/Admins/config.jsonc` is built from the 1.x configs the first time Admins starts, only while it doesn't exist. The 1.x files are left as they are.
+`addons/swiftlys2/configs/plugins/Admins/config.jsonc` is built from the beta plugins' configs the first time Admins starts, only while it doesn't exist. Those files are left as they are.
 
-| 1.x file | 1.x key | 2.0 key |
-|----------|---------|---------|
+| Beta file | Beta key | 1.0 key |
+|-----------|----------|---------|
 | `Admins.Core` | `Prefix`, `UseDatabase`, `TimeZone`, `ImmunityMode` | The same |
 | `Admins.Core` | `AdminsDatabaseSyncIntervalSeconds` | `Admins.DatabaseSyncIntervalSeconds` |
 | `Admins.Core` | `BansDatabaseSyncIntervalSeconds` | `Bans.DatabaseSyncIntervalSeconds` |
@@ -53,12 +53,12 @@ Servers sharing a database can be upgraded one at a time; 1.x and 2.0 servers ru
 | `Admins.Comms` | `CommsReasons`, `CommsDurationsInSeconds`, `EnableAdminChat`, `AdminChatStartCharacter` | `Comms.Reasons`, `Comms.DurationsInSeconds`, `Comms.EnableAdminChat`, `Comms.AdminChatStartCharacter` |
 | `Admins.Menu` | `MenuColor` | Removed |
 
-Settings new in 2.0 start at their defaults. These change what players and staff see:
+Settings new in 1.0 start at their defaults. These change what players and staff see:
 
 | Setting | Default | Description |
 |---------|---------|-------------|
 | `Bans.GlobalBansMatchIp` | `true` | Global bans already in the database also ban the address recorded with them, on every server: anyone joining from it is kicked, admins included. Set `false`, or let players past with `!excludeipban` — [Punishments](Punishments#global-bans-and-addresses) |
-| `Bans.KickOnSteamAuthorizationFailure` | `true` | As in 1.x, which always kicked. `false` lets players in during Steam outages |
+| `Bans.KickOnSteamAuthorizationFailure` | `true` | As in the beta plugins, which always kicked. `false` lets players in during Steam outages |
 | `Presence.ConnectMessages` | `true` | Admins' join and leave messages replace the game's. Another plugin printing its own doubles them |
 | `Status.Enabled` | `true` | Players' `status` shows Admins' list, without hidden admins |
 | `Sessions.Enabled` | `true` | Every connection is stored in `player_sessions` — [Sessions](Sessions) |
@@ -67,10 +67,10 @@ Settings new in 2.0 start at their defaults. These change what players and staff
 
 ## Commands
 
-Every 1.x command keeps its name and permission, except:
+Every command from the beta plugins keeps its name and permission, except:
 
-| 1.x | 2.0 |
-|-----|-----|
+| Beta | 1.0 |
+|------|-----|
 | `!gago`, `!muteo`, `!silenceo` and their `global` forms, `<steamid64> <time> <reason>` | Removed. `!gag`, `!mute`, `!silence` and their `global` forms take the SteamID64 |
 | `!gagipo`, `!muteipo`, `!silenceipo` and their `global` forms, `<ip>` | Removed. `!gagip`, `!muteip`, `!silenceip` and their `global` forms take the address |
 | `!banip`, `!gagip`, `!muteip`, `!silenceip` and their `global` forms took a player | They take an address only. For a player's, pick **Match by: IP address** in the menu, or look it up with `!who` |
@@ -85,7 +85,7 @@ New commands: `!globalunban`, `!globalunbanip`, `!globalungag`, `!globalunmute`,
 
 ## Immunity
 
-`ImmunityMode` `3` changed. In 1.x it let an admin with immunity `0` target every admin; in 2.0 they can target only admins who also have `0`. Modes `0`, `1` and `2` are unchanged — [Admins and Groups](Admins-And-Groups#immunity).
+`ImmunityMode` `3` changed. In the beta plugins it let an admin with immunity `0` target every admin; in 1.0 they can target only admins who also have `0`. Modes `0`, `1` and `2` are unchanged — [Admins and Groups](Admins-And-Groups#immunity).
 
 ---
 
@@ -101,23 +101,23 @@ Nothing is renamed, retyped or deleted. The first start adds:
 | Indexes on `bans` and `sanctions` | Finding a player's punishments quickly |
 | `LastSeenAt` column in `servers` | When each server last reported |
 
-- Punishments lifted under 1.x show as **Expired**, not **Unbanned**.
+- Punishments lifted by the beta plugins show as **Expired**, not **Unbanned**.
 - The first start needs a database user with `CREATE`, `ALTER` and `INDEX` rights. Without them Admins does not load: have the SQL run by hand first — [Database](Database#without-schema-change-rights).
 
 ---
 
 ## Translations
 
-One file per language, in `addons/swiftlys2/plugins/Admins/resources/translations/`, replaces the five plugins' files. Most keys changed, so redo customised translations against the new `en.jsonc`. 2.0 ships English and Brazilian Portuguese.
+One file per language, in `addons/swiftlys2/plugins/Admins/resources/translations/`, replaces the five plugins' files. Most keys changed, so redo customised translations against the new `en.jsonc`. 1.0 ships English and Brazilian Portuguese.
 
 ---
 
 ## Plugins using the Admins API
 
-The 1.x contracts, `Admins.Core.Contract` and the others, are gone, with their `…V1` keys. A plugin built against them finds nothing until it is rebuilt against `Admins.Contract` — [API Integration](API-Integration#upgrading-from-v1).
+The beta contracts, `Admins.Core.Contract` and the others, are gone, with their `…V1` keys. A plugin built against them finds nothing until it is rebuilt against `Admins.Contract` — [API Integration](API-Integration#upgrading-from-v1).
 
 ---
 
 ## Going back
 
-Remove Admins and reinstall the five 1.x plugins: they run on the upgraded database, whose additions have defaults they never touch. They use their own configs and `data/Admins.Core/server_id.txt` again, so restore those from step 1 if you deleted them. Sessions, IP ban exclusions and the IP matching of global bans stop.
+Remove Admins and reinstall the five beta plugins: they run on the upgraded database, whose additions have defaults they never touch. They use their own configs and `data/Admins.Core/server_id.txt` again, so restore those from step 1 if you deleted them. Sessions, IP ban exclusions and the IP matching of global bans stop.

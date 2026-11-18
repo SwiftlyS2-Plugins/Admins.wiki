@@ -1,6 +1,6 @@
 # Installation
 
-Admins replaces the five 1.x plugins; upgrading from them has its own steps — [Upgrading to 2.0](Upgrading-To-2.0).
+Admins replaces the five beta plugins; upgrading from them has its own steps — [Upgrading to 1.0](Upgrading-To-1.0).
 
 ---
 

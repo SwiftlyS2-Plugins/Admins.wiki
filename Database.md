@@ -51,7 +51,7 @@ Admins creates and updates its tables when it loads, so the first start after an
 
 ### Without schema-change rights
 
-On MySQL or MariaDB, have someone with the rights run this before upgrading from 1.x, then start Admins: it records the migrations as applied and changes nothing.
+On MySQL or MariaDB, have someone with the rights run this before upgrading from the beta plugins, then start Admins: it records the migrations as applied and changes nothing.
 
 ```sql
 CREATE TABLE `player_sessions` (

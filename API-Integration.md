@@ -234,7 +234,7 @@ if (menu.Id == AdminMenuIds.Players)
 
 ## Upgrading from V1
 
-A plugin built for Admins 1.x finds no interfaces in 2.0 until it is rebuilt against `Admins.Contract`:
+A plugin built for the beta plugins finds no interfaces in 1.0 until it is rebuilt against `Admins.Contract`:
 
 | V1 | V2 |
 |----|----|

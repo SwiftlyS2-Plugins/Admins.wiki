@@ -11,10 +11,10 @@ Admins writes its warnings and errors to the server console. Check there first: 
 | Admins does not load, with a missing method or type in the log | SwiftlyS2 older than the one Admins was built for | Update SwiftlyS2 |
 | `Database driver '<name>' is not supported for the 'admins' connection` | The connection is not MySQL, PostgreSQL or SQLite | Fix it in `configs/database.jsonc` |
 | Admins does not load, with a database error | The database cannot be reached, or the user may not change the schema | Check the connection. For the rights, see [Database](Database#without-schema-change-rights) |
-| Commands answer twice, or as in 1.x | The 1.x plugins are still installed | Delete them — [Upgrading to 2.0](Upgrading-To-2.0#steps) |
+| Commands answer twice, or as in the beta plugins | The beta plugins are still installed | Delete them — [Upgrading to 1.0](Upgrading-To-1.0#steps) |
 | Config edits ignored | Edited another copy | `addons/swiftlys2/configs/plugins/Admins/config.jsonc` |
 | Turned `UseDatabase` on, nothing is stored | It applies when Admins loads | Restart |
-| The 1.x settings were not carried over | `config.jsonc` already existed | Copy them by hand — [Upgrading to 2.0](Upgrading-To-2.0#configuration) |
+| The beta plugins' settings were not carried over | `config.jsonc` already existed | Copy them by hand — [Upgrading to 1.0](Upgrading-To-1.0#configuration) |
 
 ---
 
@@ -54,7 +54,7 @@ Admins writes its warnings and errors to the server console. Check there first: 
 | `'<name>' has no SteamID: a bot, or a player still connecting.` | Steam has not authorised them yet | Wait, or punish their address |
 | Players kicked with `Steam authorization failed.` | Steam could not authorise them, and `Bans.KickOnSteamAuthorizationFailure` is `true` | Expected during Steam outages. Set it `false` to let them in |
 | `This needs the database, but UseDatabase is disabled.` | Lifting and the lists need the database | Turn `UseDatabase` on and restart |
-| Punishments lifted under 1.x show as Expired | 1.x only ended them | Expected |
+| Punishments lifted by the beta plugins show as Expired | The beta plugins only ended them | Expected |
 | No **Bans** or **Comms** in `!admin` | `UseDatabase` is `false`, or the admin may not ban, gag or mute | Expected |
 
 ---
@@ -89,4 +89,4 @@ Admins writes its warnings and errors to the server console. Check there first: 
 | Menu keys differ from [Menus](Menus#keys) | They are SwiftlyS2's | Change them in SwiftlyS2's `configs/menus/menus.jsonc` |
 | `This menu could not be opened.` | Another plugin's entry failed: `Admin menu entry <id> failed to build its menu.` | Report it to that plugin |
 | Another plugin's entry is missing | `Admin menu entry <id> failed to provide a title.` | Report it to that plugin |
-| A plugin built for Admins 1.x finds nothing | It asks for the 1.x interfaces | It needs an update — [API Integration](API-Integration#upgrading-from-v1) |
+| A plugin built for the beta plugins finds nothing | It asks for the beta interfaces | It needs an update — [API Integration](API-Integration#upgrading-from-v1) |
