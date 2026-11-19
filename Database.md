@@ -57,7 +57,7 @@ On MySQL or MariaDB, have someone with the rights run this before upgrading from
 CREATE TABLE `player_sessions` (
   `Id` BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
   `SteamId64` BIGINT NOT NULL,
-  `PlayerName` VARCHAR(128) CHARACTER SET utf8 NOT NULL,
+  `PlayerName` VARCHAR(128) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `PlayerIp` VARCHAR(64) CHARACTER SET utf8 NOT NULL,
   `Server` VARCHAR(64) CHARACTER SET utf8 NOT NULL,
   `ConnectedAt` BIGINT NOT NULL,
@@ -77,9 +77,9 @@ CREATE INDEX `IX_sanctions_Status_ExpiresAt` ON `sanctions` (`Status`, `ExpiresA
 CREATE TABLE `ip_ban_exclusions` (
   `Id` BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
   `SteamId64` BIGINT NOT NULL,
-  `PlayerName` VARCHAR(128) CHARACTER SET utf8 NOT NULL,
+  `PlayerName` VARCHAR(128) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `AdminSteamId64` BIGINT NOT NULL,
-  `AdminName` VARCHAR(128) CHARACTER SET utf8 NOT NULL,
+  `AdminName` VARCHAR(128) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `CreatedAt` BIGINT NOT NULL
 );
 CREATE UNIQUE INDEX `IX_ip_ban_exclusions_SteamId64` ON `ip_ban_exclusions` (`SteamId64`);
@@ -90,6 +90,16 @@ CREATE INDEX `IX_sanctions_SteamId64` ON `sanctions` (`SteamId64`);
 CREATE INDEX `IX_sanctions_PlayerIp` ON `sanctions` (`PlayerIp`);
 
 ALTER TABLE `servers` ADD COLUMN `LastSeenAt` BIGINT NOT NULL DEFAULT 0;
+
+ALTER TABLE `bans`
+  MODIFY COLUMN `PlayerName` VARCHAR(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  MODIFY COLUMN `AdminName` VARCHAR(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  MODIFY COLUMN `Reason` VARCHAR(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL;
+ALTER TABLE `sanctions`
+  MODIFY COLUMN `PlayerName` VARCHAR(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  MODIFY COLUMN `AdminName` VARCHAR(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  MODIFY COLUMN `Reason` VARCHAR(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL;
+ALTER TABLE `servers` MODIFY COLUMN `Hostname` VARCHAR(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL;
 ```
 
 A new install without the rights needs them for its first start.

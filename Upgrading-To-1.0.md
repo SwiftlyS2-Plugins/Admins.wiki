@@ -9,7 +9,7 @@ Admins 1.0 is one plugin in place of the five beta ones — `Admins.Core`, `Admi
 | Area | Carries over | Needs you |
 |------|--------------|-----------|
 | Admins, groups, bans, gags and mutes | Everything, in the same tables | Nothing |
-| Database | Every table and column, unchanged | Schema-change rights on the first start — [Database](#database) |
+| Database | Every table and column | Schema-change rights on the first start — [Database](#database) |
 | Server GUID | Taken over from `data/Admins.Core/server_id.txt` | Nothing |
 | Config | Built from the `Admins.Core`, `Admins.Bans` and `Admins.Comms` configs | A look at the new settings — [Configuration](#configuration) |
 | Commands and permissions | Every name, but 12 commands | Grant the global lift permissions; replace the removed commands — [Commands](#commands) |
@@ -102,6 +102,7 @@ Nothing is renamed, retyped or deleted. The first start adds:
 | `LastSeenAt` column in `servers` | When each server last reported |
 
 - Punishments lifted by the beta plugins show as **Expired**, not **Unbanned**.
+- On MySQL and MariaDB, player and admin names on punishments, sessions and IP ban exclusions are widened to utf8mb4, as are reasons and server hostnames, so they also store emoji and decorative letters. Admin usernames and group names are not. Large `bans` and `sanctions` tables make the first start take longer.
 - The first start needs a database user with `CREATE`, `ALTER` and `INDEX` rights. Without them Admins does not load: have the SQL run by hand first — [Database](Database#without-schema-change-rights).
 
 ---
